@@ -1,0 +1,118 @@
+# BUG-001 – Booking Page Fails to Load
+
+**Module:** Booking  
+**Severity:** High – proposed  
+**Priority:** P1 – proposed  
+**Status:** Observed; requires further reproduction
+
+## Environment
+- Website: https://automationintesting.online/
+- Browser: Google Chrome
+- Operating System: Windows 11
+
+## Preconditions
+The public Shady Meadows B&B website is accessible.
+
+## Steps to Reproduce
+1. Open the website.
+2. Navigate through the room booking flow.
+3. Open the booking page.
+4. When the page fails, select Reload.
+5. Observe the result.
+
+## Actual Result
+The browser displayed:
+
+"This page couldn’t load. Reload to try again, or go back."
+
+The same error appeared after selecting Reload. Other website pages continued to open.
+
+## Expected Result
+The booking page should load successfully and display the relevant booking information and controls.
+
+## Impact
+Users may be unable to continue with a room reservation, potentially blocking an important business flow.
+
+## Evidence
+Screenshot: Not attached. The observation was recorded during manual testing.
+
+## Recommendation
+Investigate booking page navigation, frontend errors and failed network requests. Retest the flow across multiple attempts and sessions before confirming the defect.
+
+
+
+# BUG-002 – Selected Room Does Not Match Booking Flow
+
+**Module:** Room Booking  
+**Severity:** High – proposed  
+**Priority:** P1 – proposed  
+**Status:** Observed; requires further reproduction
+
+## Environment
+- Website: https://automationintesting.online/
+- Browser: Google Chrome
+- Operating System: Windows 11
+
+## Preconditions
+The website is accessible and room availability results are displayed.
+
+## Steps to Reproduce
+1. Open the website.
+2. Navigate to the room availability section.
+3. Select the Single Room and click Book Now.
+4. Observe the room displayed in the subsequent booking flow.
+5. Return and repeat the process with the Double Room.
+
+## Actual Result
+- After selecting Single Room, the next booking flow displayed Double Room – 2 persons.
+- After selecting Double Room, the subsequent flow displayed Family Room.
+
+## Expected Result
+The booking flow should retain and display the exact room selected by the user on the previous screen.
+
+## Impact
+A customer may unintentionally proceed with a different room from the one they intended to book. This can cause booking errors and reduce user confidence.
+
+## Evidence
+Screenshot: Not attached. The behaviour was recorded during manual testing.
+
+## Recommendation
+Verify that the selected room ID is correctly passed between the availability page and booking page. Retest room selection for all available room types.
+
+
+# BUG-003 – Room Listings Display Identical Images and Placeholder Descriptions
+
+**Module:** Room Listings  
+**Severity:** Low – proposed  
+**Priority:** P3 – proposed  
+**Status:** Observed; requires content confirmation
+
+## Environment
+- Website: https://automationintesting.online/
+- Browser: Google Chrome
+- Operating System: Windows 11
+
+## Preconditions
+The public website is accessible and room listings are visible.
+
+## Steps to Reproduce
+1. Open the website.
+2. Navigate to the Rooms section.
+3. Review the Single Room and Double Room listings.
+4. Compare their displayed images and descriptions.
+
+## Actual Result
+- Both room listings displayed the same image.
+- Both descriptions displayed the placeholder text: "Please enter a description for this room."
+
+## Expected Result
+Each room listing should display its appropriate image and a meaningful description that helps customers understand the room.
+
+## Impact
+Customers may not receive enough information to distinguish between available room types before making a booking decision.
+
+## Evidence
+Screenshot: Not attached. The observation was recorded during manual testing.
+
+## Recommendation
+Confirm the intended room content with the product owner and update the images and descriptions if they are not intentional.
